@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Путеводитель по Хоринису — анкета героя</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="hero.js" defer></script>
+</head>
+<body class="page page--footer-bottom">
+
+    <header class="site-header">
+        <h1 class="site-header__title">Путеводитель по Хоринису</h1>
+        <p class="site-header__subtitle">для героя, которого снова все забыли</p>
+
+        <nav class="menu">
+            <a class="menu__link" href="index.html">Главная</a>
+            <a class="menu__link" href="bestiary.html">Бестиарий</a>
+            <a class="menu__link" href="advice.html">Советы</a>
+            <a class="menu__link" href="hero.html">Анкета героя</a>
+        </nav>
+    </header>
+
+    <main class="page__main page__main--hero">
+        <section class="card">
+            <h2 class="card__title card__title--centered">Анкета героя</h2>
+
+            <form class="hero-form" action="http://127.0.0.1:8000/api/heroes" method="post" novalidate>
+                <label for="nickname">Имя или прозвище героя</label>
+                <input class="hero-form__input" id="nickname" name="nickname"
+                       type="text" maxlength="50" required aria-describedby="nickname-hint">
+                <span class="hero-form__hint" id="nickname-hint"></span>
+
+                <label for="level">Уровень героя</label>
+                <input class="hero-form__input" id="level" name="level"
+                       type="number" min="1" max="100" value="1" required aria-describedby="level-hint">
+                <span class="hero-form__hint" id="level-hint"></span>
+
+                <label class="hero-form__consent">
+                    <input class="hero-form__checkbox" id="consent" name="consent"
+                           type="checkbox" value="yes" required aria-describedby="consent-hint">
+                    Согласие на отправку анкеты
+                </label>
+                <span class="hero-form__hint" id="consent-hint"></span>
+
+                <button class="hero-form__submit" type="submit">Отправить анкету</button>
+                <p id="hero-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Лабораторная работа №5, Сергеева К.С., 2026. Фанатский сайт по игре «Готика».</p>
+    </footer>
+
+</body>
+</html>
